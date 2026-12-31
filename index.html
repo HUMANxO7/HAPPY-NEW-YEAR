@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Journey: 2026 to 2027 | My Love</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Romantic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif-romantic': ['"Playfair Display"', 'serif'],
+                        'script': ['"Great Vibes"', 'cursive'],
+                        'sans-clean': ['"Poppins"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#09071a',
+                        indigoNight: '#171133',
+                        plum: '#26133b',
+                        roseGold: '#f2a6b8',
+                        champagne: '#f5d79b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Setup & Deep Midnight-Indigo / Rose-Gold Ambient Background */
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background: radial-gradient(ellipse at bottom, #26133b 0%, #140e2d 48%, #070514 100%);
+            color: #fdf7f9;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Background Canvas for Stars, Floating Hearts & Fireworks */
+        #skyCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(245, 215, 155, 0.2);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.42);
+        }
+
+        /* Soft Glows */
+        .glow-champagne {
+            text-shadow: 0 0 20px rgba(245, 215, 155, 0.55);
+        }
+        .glow-rose {
+            text-shadow: 0 0 20px rgba(242, 166, 184, 0.55);
+        }
+
+        /* Typewriter Cursor */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background-color: #f2a6b8;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 0.9s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float {
+            animation: floatSlow 4.2s ease-in-out infinite;
+        }
+
+        /* =====================================================================
+           2026 VERTICAL TIMELINE STYLES
+           ===================================================================== */
+        .timeline-container {
+            position: relative;
+        }
+        .timeline-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(245, 215, 155, 0.1), rgba(242, 166, 184, 0.65), rgba(245, 215, 155, 0.65), rgba(242, 166, 184, 0.1));
+        }
+        @media (min-width: 768px) {
+            .timeline-line {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        .timeline-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-card {
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+            cursor: pointer;
+        }
+        .timeline-card:hover,
+        .timeline-card.active {
+            transform: translateY(-4px) scale(1.01);
+            border-color: rgba(242, 166, 184, 0.65);
+            box-shadow: 0 16px 42px rgba(242, 166, 184, 0.18), 0 0 22px rgba(245, 215, 155, 0.12);
+        }
+
+        .timeline-dot {
+            box-shadow: 0 0 16px rgba(245, 215, 155, 0.7);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .timeline-item:hover .timeline-dot,
+        .timeline-item.active .timeline-dot {
+            transform: scale(1.25);
+            box-shadow: 0 0 24px rgba(242, 166, 184, 0.95);
+        }
+
+        /* =====================================================================
+           3D FLIP CARDS: "REASONS I LOVE YOU"
+           ===================================================================== */
+        .flip-card {
+            perspective: 1200px;
+            width: 100%;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(36px) scale(0.96);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+        .flip-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            display: grid;
+            text-align: center;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner,
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front,
+        .flip-card-back {
+            grid-area: 1 / 1;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            overflow: hidden;
+        }
+        .flip-card-front {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(242, 166, 184, 0.06));
+            border: 1px solid rgba(245, 215, 155, 0.35);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 0 24px rgba(245, 215, 155, 0.08);
+            backdrop-filter: blur(12px);
+        }
+        .flip-card-back {
+            background: linear-gradient(145deg, rgba(64, 24, 72, 0.94), rgba(23, 17, 51, 0.96));
+            border: 1px solid rgba(242, 166, 184, 0.65);
+            box-shadow: 0 14px 36px rgba(242, 166, 184, 0.2), inset 0 0 30px rgba(242, 166, 184, 0.12);
+            transform: rotateY(180deg);
+        }
+
+        /* =====================================================================
+           SKY LANTERN LAUNCHER STYLES
+           ===================================================================== */
+        .sky-lantern {
+            position: fixed;
+            bottom: -90px;
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+            animation: lanternRise 11s ease-in forwards;
+        }
+        .lantern-body {
+            width: 70px;
+            height: 95px;
+            border-radius: 18px 18px 10px 10px;
+            background: radial-gradient(circle at 50% 65%, #fff7d6 0%, #f5d79b 42%, #f2a6b8 85%, #d96b88 100%);
+            box-shadow: 0 0 28px rgba(245, 215, 155, 0.85), 0 0 55px rgba(242, 166, 184, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 245, 214, 0.8);
+        }
+        .lantern-tag {
+            margin-top: 8px;
+            max-width: 210px;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            background: rgba(15, 10, 32, 0.72);
+            border: 1px solid rgba(245, 215, 155, 0.45);
+            color: #fff6e5;
+            font-size: 0.75rem;
+            text-align: center;
+            backdrop-filter: blur(6px);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        @keyframes lanternRise {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.85);
+                opacity: 0;
+            }
+            8% {
+                opacity: 1;
+                transform: translateY(-8vh) translateX(var(--drift-x-1, 16px)) scale(1);
+            }
+            50% {
+                transform: translateY(-55vh) translateX(var(--drift-x-2, -20px)) scale(0.92);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(-118vh) translateX(var(--drift-x-3, 18px)) scale(0.65);
+                opacity: 0;
+            }
+        }
+
+        /* =====================================================================
+           ANIMATED ENVELOPE & LOVE LETTER
+           ===================================================================== */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 220px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.35s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-6px);
+        }
+        .envelope-body {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #3b1c4f, #221033);
+            border-radius: 16px;
+            border: 1px solid rgba(245, 215, 155, 0.45);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+            z-index: 2;
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(180deg, #4b2463, #311542);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+            border-top: 1px solid rgba(245, 215, 155, 0.4);
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -45%);
+            width: 58px;
+            height: 58px;
+            background: radial-gradient(circle at 30% 30%, #f2a6b8, #b54560);
+            border-radius: 50%;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 18px rgba(242, 166, 184, 0.55);
+            border: 2px solid rgba(245, 215, 155, 0.75);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -45%) scale(0.6);
+            pointer-events: none;
+        }
+
+        .letter-reveal {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(20px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .letter-reveal.open {
+            max-height: 1800px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =====================================================================
+           ROSE GARDEN FOOTER STYLES
+           ===================================================================== */
+        .rose-garden-footer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            overflow: hidden;
+            padding-top: 2.5rem;
+            background: linear-gradient(180deg, rgba(16, 10, 32, 0) 0%, rgba(20, 12, 34, 0.72) 45%, rgba(12, 18, 22, 0.96) 100%);
+        }
+        .rose-sway {
+            transform-origin: bottom center;
+            animation: gardenSway var(--sway-dur, 4.5s) ease-in-out infinite;
+            animation-delay: var(--sway-delay, 0s);
+            cursor: pointer;
+            transition: filter 0.3s ease;
+        }
+        .rose-sway:hover {
+            filter: drop-shadow(0 0 12px rgba(245, 215, 155, 0.75)) brightness(1.15);
+        }
+        @keyframes gardenSway {
+            0%, 100% { transform: rotate(-2.2deg); }
+            50% { transform: rotate(2.4deg); }
+        }
+        .garden-firefly {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #f5d79b;
+            box-shadow: 0 0 10px 3px rgba(245, 215, 155, 0.85);
+            pointer-events: none;
+            animation: fireflyFloat var(--ff-dur, 5s) ease-in-out infinite;
+            animation-delay: var(--ff-delay, 0s);
+        }
+        @keyframes fireflyFloat {
+            0%, 100% { opacity: 0.2; transform: translate(0, 0) scale(0.8); }
+            50% { opacity: 1; transform: translate(var(--ff-x, 10px), -18px) scale(1.25); }
+        }
+    </style>
+</head>
+<body class="font-sans-clean antialiased selection:bg-roseGold/30 selection:text-white">
+
+    <!-- Interactive Sky Canvas (Stars + Floating Hearts + Fireworks) -->
+    <canvas id="skyCanvas"></canvas>
+
+    <!-- Main Page Content -->
+    <main class="content-wrapper w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-24 sm:space-y-32">
+
+        <!-- =================================================================
+             1. HERO SECTION
+             ================================================================= -->
+        <section class="text-center pt-6 sm:pt-12 flex flex-col items-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-champagne text-xs sm:text-sm tracking-widest uppercase mb-6 animate-float">
+                <span>✨</span> 2026 &rarr; 2027 &bull; Our Story <span>✨</span>
+            </span>
+
+            <h1 class="font-serif-romantic text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white glow-champagne leading-tight">
+                For You, <br class="sm:hidden">
+                <span id="partnerNameDisplay" class="font-script text-roseGold text-5xl sm:text-7xl md:text-8xl font-normal glow-rose">My Love</span>
+            </h1>
+
+            <p class="mt-6 text-base sm:text-xl text-pink-100/90 max-w-2xl min-h-[3.5rem] font-light leading-relaxed">
+                <span id="typewriterText"></span><span class="typewriter-cursor"></span>
+            </p>
+
+            <!-- Quick Chapter Navigation Pills -->
+            <div class="mt-8 flex flex-wrap justify-center gap-2.5 sm:gap-3">
+                <a href="#moments2026" class="px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-champagne hover:bg-white/10 transition">✨ Our 2026 Moments</a>
+                <a href="#countdownSection" class="px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-pink-100 hover:bg-white/10 transition">⏳ Countdown</a>
+                <a href="#reasonsSection" class="px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-roseGold hover:bg-white/10 transition">💖 Reasons I Love You</a>
+                <a href="#makeAWish" class="px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-champagne hover:bg-white/10 transition">🏮 Make a Wish</a>
+                <a href="#loveLetter" class="px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-pink-100 hover:bg-white/10 transition">💌 My Letter</a>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. LIVE COUNTDOWN & MIDNIGHT CELEBRATION
+             ================================================================= -->
+        <section id="countdownSection" class="text-center scroll-mt-10">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-60 h-60 bg-roseGold/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-60 h-60 bg-champagne/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Pre-Midnight View -->
+                <div id="countdownContent">
+                    <p class="text-champagne font-serif-romantic italic text-lg sm:text-xl mb-2">Counting every heartbeat until...</p>
+                    <h2 class="font-serif-romantic text-2xl sm:text-4xl font-semibold text-white mb-8">Our New Year 2027 Together</h2>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 max-w-2xl mx-auto">
+                        <div class="bg-black/25 border border-champagne/25 rounded-2xl p-4 sm:p-5">
+                            <div id="days" class="font-serif-romantic text-3xl sm:text-5xl font-bold text-champagne glow-champagne">00</div>
+                            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-pink-200/75 mt-1">Days</div>
+                        </div>
+                        <div class="bg-black/25 border border-champagne/25 rounded-2xl p-4 sm:p-5">
+                            <div id="hours" class="font-serif-romantic text-3xl sm:text-5xl font-bold text-champagne glow-champagne">00</div>
+                            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-pink-200/75 mt-1">Hours</div>
+                        </div>
+                        <div class="bg-black/25 border border-champagne/25 rounded-2xl p-4 sm:p-5">
+                            <div id="minutes" class="font-serif-romantic text-3xl sm:text-5xl font-bold text-champagne glow-champagne">00</div>
+                            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-pink-200/75 mt-1">Minutes</div>
+                        </div>
+                        <div class="bg-black/25 border border-roseGold/40 rounded-2xl p-4 sm:p-5">
+                            <div id="seconds" class="font-serif-romantic text-3xl sm:text-5xl font-bold text-roseGold glow-rose">00</div>
+                            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-pink-200/75 mt-1">Seconds</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Midnight Banner -->
+                <div id="celebrationBanner" class="hidden py-4">
+                    <div class="text-4xl sm:text-5xl mb-3 animate-bounce">🥂🎆❤️</div>
+                    <h2 class="font-script text-5xl sm:text-7xl text-champagne glow-champagne leading-tight">
+                        Happy New Year 2027, My Love!
+                    </h2>
+                    <p class="mt-4 text-pink-100 text-base sm:text-lg max-w-xl mx-auto font-light">
+                        May this year bring us endless laughter, warm hugs, unforgettable adventures, and even deeper relationship. Here's to forever with you.
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-8 flex flex-wrap justify-center gap-3">
+                    <button id="previewFireworksBtn" type="button" class="px-6 py-3 rounded-full bg-gradient-to-r from-roseGold to-champagne text-indigoNight font-semibold text-sm sm:text-base shadow-lg shadow-roseGold/25 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                        🎆 Preview Fireworks
+                    </button>
+                    <button id="resetCountdownBtn" type="button" class="hidden px-5 py-3 rounded-full glass-card text-pink-100 font-medium text-sm hover:bg-white/10 active:scale-95 transition-all cursor-pointer">
+                        Back to Countdown
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. "OUR 2026 KEY MOMENTS" VERTICAL TIMELINE
+             ================================================================= -->
+        <section id="moments2026" class="space-y-12 scroll-mt-10">
+            <div class="text-center space-y-2">
+                <p class="font-script text-roseGold text-4xl sm:text-5xl glow-rose">Looking Back</p>
+                <h2 class="font-serif-romantic text-3xl sm:text-5xl font-bold text-white glow-champagne">Our 2026 Key Moments</h2>
+                <p class="text-pink-200/75 text-sm sm:text-base max-w-xl mx-auto pt-1">
+                    Every chapter of 2026 became sweeter because I got to live it with you. Tap any moment to light it up.
+                </p>
+            </div>
+
+            <!-- Timeline injected dynamically from CUSTOM_DATA.moments2026 -->
+            <div class="timeline-container max-w-4xl mx-auto py-4">
+                <div class="timeline-line"></div>
+                <div id="timelineList" class="space-y-10 sm:space-y-14"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. INTERACTIVE "REASONS I LOVE YOU" 3D FLIP CARDS
+             ================================================================= -->
+        <section id="reasonsSection" class="space-y-10 scroll-mt-10">
+            <div class="text-center space-y-2">
+                <p class="font-script text-champagne text-4xl sm:text-5xl glow-champagne">Little Truths</p>
+                <h2 class="font-serif-romantic text-3xl sm:text-5xl font-bold text-white glow-rose">Reasons I Love You</h2>
+                <p class="text-pink-200/75 text-sm sm:text-base max-w-xl mx-auto pt-1">
+                    Tap each card to reveal a little piece of why my heart chose you.
+                </p>
+            </div>
+
+            <!-- Flip cards injected dynamically from CUSTOM_DATA.reasonsILoveYou -->
+            <div id="reasonsGrid" class="flex flex-col items-center gap-7 max-w-xl mx-auto"></div>
+        </section>
+
+        <!-- =================================================================
+             5. "MAKE A WISH FOR US" INTERACTIVE SKY LANTERN LAUNCHER
+             ================================================================= -->
+        <section id="makeAWish" class="scroll-mt-10">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+                <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-72 h-72 bg-champagne/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <p class="font-script text-champagne text-4xl sm:text-5xl glow-champagne">Send It to the Stars</p>
+                <h2 class="font-serif-romantic text-3xl sm:text-4xl font-bold text-white mt-1">Make a Wish for Us in 2027</h2>
+                <p class="text-pink-200/80 text-sm sm:text-base max-w-xl mx-auto mt-3 font-light">
+                    Write a dream, a prayer, or a sweet wish for our new year together and release a glowing sky lantern into the night.
+                </p>
+
+                <form id="wishForm" class="mt-8 max-w-xl mx-auto flex flex-col sm:flex-row gap-3">
+                    <input
+                        id="wishInput"
+                        type="text"
+                        maxlength="80"
+                        placeholder="Type a wish for us in 2027..."
+                        aria-label="Your wish for 2027"
+                        class="flex-1 px-5 py-3.5 rounded-full bg-black/30 border border-champagne/30 text-white placeholder-pink-200/50 focus:outline-none focus:border-roseGold focus:ring-2 focus:ring-roseGold/30 transition text-sm sm:text-base"
+                    />
+                    <button
+                        type="submit"
+                        class="px-7 py-3.5 rounded-full bg-gradient-to-r from-champagne via-roseGold to-champagne text-indigoNight font-semibold text-sm sm:text-base shadow-lg shadow-champagne/25 hover:scale-105 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
+                    >
+                        🏮 Release Lantern
+                    </button>
+                </form>
+
+                <p id="wishFeedback" class="mt-4 min-h-[1.5rem] text-xs sm:text-sm text-champagne/90 font-light"></p>
+                <div id="releasedWishes" class="mt-4 flex flex-wrap justify-center gap-2"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. ANIMATED LOVE LETTER ENVELOPE
+             ================================================================= -->
+        <section id="loveLetter" class="space-y-8 pb-12 scroll-mt-10">
+            <div class="text-center">
+                <p class="text-champagne font-script text-4xl sm:text-5xl">From My Heart</p>
+                <h2 class="font-serif-romantic text-3xl sm:text-4xl font-semibold text-white mt-1">Open My New Year Letter</h2>
+                <p class="text-pink-200/70 text-sm sm:text-base mt-2">Click the wax seal below to unfold your letter.</p>
+            </div>
+
+            <!-- Envelope -->
+            <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open love letter envelope">
+                <div class="envelope-body flex items-end justify-center pb-6">
+                    <div class="text-center px-4">
+                        <p class="font-serif-romantic italic text-champagne/90 text-sm tracking-wide">To the most special person in my life</p>
+                        <p id="envelopeLabel" class="font-script text-roseGold text-4xl mt-1">My Love</p>
+                    </div>
+                </div>
+                <div class="envelope-flap"></div>
+                <div class="wax-seal">
+                    <span class="text-2xl text-white drop-shadow">❤️</span>
+                </div>
+            </div>
+
+            <!-- Unfolded Letter Content -->
+            <div id="letterContainer" class="letter-reveal max-w-2xl mx-auto">
+                <div class="bg-[#fdf6f0] text-[#2b1d2e] rounded-2xl p-7 sm:p-10 md:p-12 shadow-2xl border-2 border-champagne/60 relative">
+                    <div class="flex justify-between items-center border-b border-roseGold/30 pb-4 mb-6">
+                        <span class="font-serif-romantic italic text-sm text-[#8a4f63]">December 31, 2026</span>
+                        <span class="text-xl">💌</span>
+                    </div>
+
+                    <h3 id="letterSalutation" class="font-script text-4xl sm:text-5xl text-[#a63d58] mb-5">My Dear Love,</h3>
+                    <div id="letterBody" class="font-serif-romantic text-base sm:text-lg leading-relaxed space-y-4 text-[#3b263d]"></div>
+
+                    <div class="mt-8 pt-4 text-right">
+                        <p class="font-serif-romantic italic text-base text-[#6d4558]">Forever &amp; ever yours,</p>
+                        <p id="letterSignature" class="font-script text-4xl sm:text-5xl text-[#a63d58] mt-1">Your Love</p>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button id="closeLetterBtn" type="button" class="text-xs uppercase tracking-widest text-[#8a4f63] hover:text-[#a63d58] underline underline-offset-4 cursor-pointer">
+                            Fold Letter Back
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         ENCHANTED ROSE GARDEN FOOTER
+         ===================================================================== -->
+    <footer class="rose-garden-footer mt-8">
+        <!-- Soft top closing message above the roses -->
+        <div class="text-center px-4 pb-6 relative z-20">
+            <p class="font-script text-3xl sm:text-4xl text-champagne glow-champagne">Forever Blooming With You</p>
+            <!-- <p class="text-pink-200/60 text-xs sm:text-sm mt-1">
+                Made with all my heart for you &bull; From our 2026 memories to our 2027 forever ✨
+            </p> -->
+        </div>
+
+        <!-- Fireflies container -->
+        <div id="gardenFireflies" class="absolute inset-0 pointer-events-none"></div>
+
+        <!-- Colorful swaying rose garden rendered by JS -->
+        <div id="roseGardenBed" class="relative w-full h-44 sm:h-52 flex items-end justify-center overflow-hidden"></div>
+
+        <!-- Soft mossy ground border -->
+        <div class="w-full h-4 bg-gradient-to-r from-[#10261c] via-[#1b3a2b] to-[#10261c] border-t border-emerald-400/20"></div>
+    </footer>
+
+    <script>
+        /* =====================================================================
+         * 1. EASY PERSONALIZATION CONFIG — EDIT EVERYTHING FOR HER HERE!
+         * ===================================================================== */
+        const CUSTOM_DATA = {
+            partnerName: "ARYA",
+            signature: "ULLU",
+            typewriterMessage: "Every moment of 2026 with you has been my favorite memory... and I can't wait to spend 2027 loving you even more.",
+
+            // Add, edit, or remove your 2026 moments here (replace image URLs with your own photos)
+            moments2026: [
+                {
+                    date: "March 2026",
+                    title: "Our First Magical Date",
+                    icon: "🌹",
+                    image: "mar.jpg",
+                    description: "Time completely stopped the moment you smiled. I knew right then that 2026 was going to be unforgettable."
+                },
+                {
+                    date: "May 2026",
+                    title: "Meeting You Second Time",
+                    icon: "💖",
+                    image: "may.jpg",
+                    description: "Hours felt like minutes talking about our dreams, our silly jokes, and everything in between."
+                },
+                {
+                    date: "June 2026",
+                    title: "Running into You Again",
+                    icon: "💫",
+                    image: "jun.jpg",
+                    description: "Exploring each other, taking way too many photos, and falling for you even more."
+                },
+                {
+                    date: "July 2026",
+                    title: "Best Birthday Month Ever",
+                    icon: "🎂",
+                    image: "bd.jpg",
+                    description: "Celebrating birthday together even we were far, the best gift from you."
+                },
+                {
+                    date: "December 2026",
+                    title: "Stepping Into 2027 Together",
+                    icon: "🎆",
+                    image: "dec.jpg",
+                    description: "Closing out the best year of my life, grateful for every second with you and excited for all that's ahead."
+                }
+            ],
+
+            // Edit your "Reasons I Love You" flip cards here (replace image URLs with your own photos)
+            reasonsILoveYou: [
+                 { icon: "✨", front: "Reason #1 Smile", image: "smile.jpg", back: "Your smile has the power to turn my hardest days into my brightest memories." 
+                },
+                { icon: "😂", front: "Reason #2 Eyes", image: "eye.jpg", back: "Your Eyes are honestly my favorite thing to look at in the entire universe." 
+                },
+                { icon: "💖", front: "Reason #3 Honesty", image: "hon.jpg", back: "Love the way you are honest with me even if its hurt me or make me happy you say every thing." 
+                },
+                { icon: "🌟", front: "Reason #4 Supporter", image: "sup.jpg", back: "You believe in me and support me even when I doubt myself." 
+                },
+                { icon: "🏡", front: "Reason #5 Home", image: "home.jpg", back: "With you, anywhere we go feels like home." 
+                },
+                { icon: "Infinity", front: "Reason #6 Love", image: "love.jpg", back: "I could write a thousand more cards and still never finish listing why I love you." 
+                }
+            ],
+
+            // Edit your love letter paragraphs here
+            letterParagraphs: [
+                "As 2026 comes to a close, I find myself looking back on all the moments we shared—the loud activities, the quiet evenings, the endless laughs, and the way you made every ordinary day feel extraordinary.",
+                "2026 started with January feeling warm even in the cold, and February was all about teasing each other with love. March was special because I finally met you for the first time in 7 years. April went by waiting for the next meet, and then we met for the second time in May, followed by our third, short meet in June. July was our birthday month, celebrating the 12th together as our shared birthday. August and September felt a little cold between us, and October and November got really busy because of both of our exam schedules. Now in December, I am still waiting for our next meet and missing you. Wishing the best for both of us in 2027, and I hope to meet you in January.",
+                "Thank you for being my safe place, my best friend, and the most beautiful part of my life. Loving you has been the truest and happiest thing I have ever done.",
+                "As we step into 2027, my biggest wish is simply more of us: more memories to make, more dreams to chase side by side, and a lifetime of New Years in your arms."
+            ]
+        };
+
+        /* =====================================================================
+         * 2. POPULATE NAMES & LOVE LETTER
+         * ===================================================================== */
+        document.getElementById('partnerNameDisplay').textContent = CUSTOM_DATA.partnerName;
+        document.getElementById('envelopeLabel').textContent = CUSTOM_DATA.partnerName;
+        document.getElementById('letterSalutation').textContent = `My Dearest ${CUSTOM_DATA.partnerName},`;
+        document.getElementById('letterSignature').textContent = CUSTOM_DATA.signature;
+
+        const letterBody = document.getElementById('letterBody');
+        CUSTOM_DATA.letterParagraphs.forEach(text => {
+            const p = document.createElement('p');
+            p.textContent = text;
+            letterBody.appendChild(p);
+        });
+
+        /* =====================================================================
+         * 3. RENDER 2026 TIMELINE & SCROLL REVEAL
+         * ===================================================================== */
+        const timelineList = document.getElementById('timelineList');
+        CUSTOM_DATA.moments2026.forEach((moment, index) => {
+            const isEven = index % 2 === 0;
+            const item = document.createElement('div');
+            item.className = `timeline-item relative flex flex-col md:flex-row items-start md:items-center ${isEven ? 'md:flex-row-reverse' : ''}`;
+
+            item.innerHTML = `
+                <div class="hidden md:block md:w-1/2"></div>
+                <div class="timeline-dot absolute left-5 md:left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-indigoNight border-2 border-champagne flex items-center justify-center text-lg z-10">
+                    ${moment.icon}
+                </div>
+                <div class="w-full md:w-1/2 pl-16 md:pl-0 ${isEven ? 'md:pr-12' : 'md:pl-12'}">
+                    <div class="timeline-card glass-card rounded-2xl p-6 text-left">
+                        <span class="inline-block px-3 py-1 rounded-full bg-roseGold/15 border border-roseGold/30 text-champagne text-xs tracking-wider uppercase mb-2">
+                            ${moment.date}
+                        </span>
+                        ${moment.image ? `
+                        <div class="my-3 rounded-xl overflow-hidden border border-champagne/25 shadow-lg">
+                            <img src="${moment.image}" alt="${moment.title}" onerror="this.src='https://placehold.co/600x360/26133b/f5d79b?text=Our+Memory'" class="w-full h-auto block transition-transform duration-500 hover:scale-105" />
+                        </div>` : ''}
+                        <h3 class="font-serif-romantic text-xl sm:text-2xl font-semibold text-white mb-2">${moment.title}</h3>
+                        <p class="text-pink-100/80 text-sm sm:text-base font-light leading-relaxed">${moment.description}</p>
+                    </div>
+                </div>
+            `;
+
+            const card = item.querySelector('.timeline-card');
+            card.addEventListener('click', (e) => {
+                item.classList.toggle('active');
+                card.classList.toggle('active');
+                spawnMiniBurst(e.clientX, e.clientY, 16);
+            });
+
+            timelineList.appendChild(item);
+        });
+
+        // Reveal timeline cards smoothly on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+        /* =====================================================================
+         * 4. RENDER "REASONS I LOVE YOU" 3D FLIP CARDS (ONE-BY-ONE SCROLL REVEAL)
+         * ===================================================================== */
+        const reasonsGrid = document.getElementById('reasonsGrid');
+        CUSTOM_DATA.reasonsILoveYou.forEach((reason, index) => {
+            const card = document.createElement('div');
+            card.className = 'flip-card';
+            card.style.setProperty('--reveal-delay', `${index * 120}ms`);
+            const displayIcon = reason.icon === 'Infinity' ? '∞' : reason.icon;
+            card.innerHTML = `
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        ${reason.image ? `
+                        <div class="w-full rounded-2xl overflow-hidden border border-champagne/30 mb-4 shadow-lg">
+                            <img src="${reason.image}" alt="${reason.front}" onerror="this.src='https://placehold.co/600x400/26133b/f2a6b8?text=Sweet+Memory'" class="w-full h-auto block transition-transform duration-500 hover:scale-105" />
+                        </div>` : `
+                        <div class="w-16 h-16 rounded-full bg-roseGold/15 border border-champagne/40 flex items-center justify-center text-3xl mb-3 shadow-inner">
+                            ${displayIcon}
+                        </div>`}
+                        <h3 class="font-serif-romantic text-2xl sm:text-3xl font-semibold text-champagne glow-champagne">${displayIcon} ${reason.front}</h3>
+                        <p class="text-xs text-pink-200/75 mt-1.5 tracking-widest uppercase">Hover or tap to reveal</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <span class="text-champagne text-2xl mb-3 opacity-90">✨</span>
+                        <p class="font-serif-romantic italic text-xl sm:text-2xl text-white leading-relaxed max-w-md">"${reason.back}"</p>
+                    </div>
+                </div>
+            `;
+            card.addEventListener('click', (e) => {
+                card.classList.toggle('flipped');
+                if (card.classList.contains('flipped')) {
+                    spawnMiniBurst(e.clientX, e.clientY, 12);
+                }
+            });
+            reasonsGrid.appendChild(card);
+        });
+
+        // Reveal reason cards one by one on scroll
+        const reasonObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.flip-card').forEach(el => reasonObserver.observe(el));
+
+        /* =====================================================================
+         * 5. "MAKE A WISH FOR US" SKY LANTERN LAUNCHER
+         * ===================================================================== */
+        const wishForm = document.getElementById('wishForm');
+        const wishInput = document.getElementById('wishInput');
+        const wishFeedback = document.getElementById('wishFeedback');
+        const releasedWishes = document.getElementById('releasedWishes');
+
+        function releaseSkyLantern(wishText) {
+            const lantern = document.createElement('div');
+            lantern.className = 'sky-lantern';
+
+            const startLeft = Math.random() * 68 + 16; // Keep inside viewport
+            const duration = 9.5 + Math.random() * 3.5;
+
+            lantern.style.left = `${startLeft}vw`;
+            lantern.style.animationDuration = `${duration}s`;
+            lantern.style.setProperty('--drift-x-1', `${(Math.random() - 0.5) * 70}px`);
+            lantern.style.setProperty('--drift-x-2', `${(Math.random() - 0.5) * 80}px`);
+            lantern.style.setProperty('--drift-x-3', `${(Math.random() - 0.5) * 60}px`);
+
+            const body = document.createElement('div');
+            body.className = 'lantern-body';
+            body.innerHTML = '<span class="text-lg opacity-80">✨</span>';
+
+            const tag = document.createElement('div');
+            tag.className = 'lantern-tag';
+            tag.textContent = wishText;
+
+            lantern.appendChild(body);
+            lantern.appendChild(tag);
+            document.body.appendChild(lantern);
+
+            spawnMiniBurst((startLeft / 100) * width, height - 80, 18);
+
+            setTimeout(() => lantern.remove(), duration * 1000 + 200);
+        }
+
+        wishForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = wishInput.value.trim();
+            if (!text) {
+                wishFeedback.textContent = 'Write a little wish first before releasing your lantern ✨';
+                wishInput.focus();
+                return;
+            }
+
+            releaseSkyLantern(text);
+            wishFeedback.textContent = 'Your wish is floating up into our 2027 sky... 🏮✨';
+            wishInput.value = '';
+
+            const pill = document.createElement('span');
+            pill.className = 'px-3 py-1 rounded-full bg-white/10 border border-champagne/30 text-pink-100 text-xs';
+            pill.textContent = `🏮 ${text}`;
+            releasedWishes.prepend(pill);
+        });
+
+        /* =====================================================================
+         * 6. TYPEWRITER EFFECT
+         * ===================================================================== */
+        const typewriterEl = document.getElementById('typewriterText');
+        let charIndex = 0;
+        function runTypewriter() {
+            if (charIndex < CUSTOM_DATA.typewriterMessage.length) {
+                typewriterEl.textContent += CUSTOM_DATA.typewriterMessage.charAt(charIndex);
+                charIndex++;
+                setTimeout(runTypewriter, 36);
+            }
+        }
+
+        /* =====================================================================
+         * 7. ENVELOPE OPEN / CLOSE INTERACTION
+         * ===================================================================== */
+        const envelope = document.getElementById('envelope');
+        const letterContainer = document.getElementById('letterContainer');
+        const closeLetterBtn = document.getElementById('closeLetterBtn');
+
+        function toggleEnvelope(forceOpen) {
+            const isOpen = typeof forceOpen === 'boolean' ? forceOpen : !envelope.classList.contains('open');
+            envelope.classList.toggle('open', isOpen);
+            letterContainer.classList.toggle('open', isOpen);
+            if (isOpen) {
+                setTimeout(() => {
+                    letterContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 400);
+            }
+        }
+
+        envelope.addEventListener('click', () => toggleEnvelope());
+        envelope.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleEnvelope();
+            }
+        });
+        closeLetterBtn.addEventListener('click', () => toggleEnvelope(false));
+
+        /* =====================================================================
+         * 8. LIVE COUNTDOWN TO NEW YEAR 2027 (Jan 1, 2027 00:00:00)
+         * ===================================================================== */
+        const targetDate = new Date('January 1, 2027 00:00:00').getTime();
+        const countdownContent = document.getElementById('countdownContent');
+        const celebrationBanner = document.getElementById('celebrationBanner');
+        const previewFireworksBtn = document.getElementById('previewFireworksBtn');
+        const resetCountdownBtn = document.getElementById('resetCountdownBtn');
+
+        let fireworksActive = false;
+        let isPreviewMode = false;
+
+        function activateCelebration(preview = false) {
+            isPreviewMode = preview;
+            fireworksActive = true;
+            countdownContent.classList.add('hidden');
+            celebrationBanner.classList.remove('hidden');
+            if (preview) {
+                resetCountdownBtn.classList.remove('hidden');
+                previewFireworksBtn.textContent = '🎆 Launch More Fireworks!';
+            }
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => launchFirework(), i * 260);
+            }
+        }
+
+        function resetToCountdown() {
+            isPreviewMode = false;
+            fireworksActive = false;
+            celebrationBanner.classList.add('hidden');
+            countdownContent.classList.remove('hidden');
+            resetCountdownBtn.classList.add('hidden');
+            previewFireworksBtn.textContent = '🎆 Preview Fireworks';
+        }
+
+        previewFireworksBtn.addEventListener('click', () => activateCelebration(true));
+        resetCountdownBtn.addEventListener('click', resetToCountdown);
+
+        function updateCountdown() {
+            if (isPreviewMode) return;
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                activateCelebration(false);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        /* =====================================================================
+         * 9. SKY CANVAS: STARS, FLOATING HEARTS & FIREWORKS
+         * ===================================================================== */
+        const canvas = document.getElementById('skyCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initStars();
+        });
+
+        // Twinkling Stars
+        let stars = [];
+        function initStars() {
+            stars = [];
+            const count = Math.min(140, Math.floor((width * height) / 9500));
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.8 + 0.4,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005,
+                    dir: Math.random() > 0.5 ? 1 : -1
+                });
+            }
+        }
+        initStars();
+
+        // Floating Glowing Hearts
+        const hearts = [];
+        for (let i = 0; i < 15; i++) {
+            hearts.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 10 + 6,
+                speedY: Math.random() * 0.45 + 0.18,
+                driftX: (Math.random() - 0.5) * 0.35,
+                alpha: Math.random() * 0.35 + 0.15,
+                hue: Math.random() > 0.5 ? '#f2a6b8' : '#f5d79b'
+            });
+        }
+
+        function drawHeart(x, y, size, color, alpha) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(x, y + topCurveHeight);
+            ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.15, x, y + size);
+            ctx.bezierCurveTo(x, y + (size + topCurveHeight) / 1.15, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+            ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // Fireworks & Mini Sparkle Bursts
+        const particles = [];
+        const fireworkColors = ['#f2a6b8', '#f5d79b', '#ff85a1', '#ffe5ec', '#ffd166', '#d8b4fe'];
+
+        function launchFirework(customX, customY) {
+            const x = customX ?? (Math.random() * width * 0.75 + width * 0.125);
+            const y = customY ?? (Math.random() * height * 0.4 + height * 0.1);
+            const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+            const count = 44;
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count;
+                const speed = Math.random() * 4.5 + 1.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.012,
+                    color,
+                    size: Math.random() * 2.5 + 1.5
+                });
+            }
+        }
+
+        function spawnMiniBurst(x, y, count = 18) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+                const speed = Math.random() * 3.5 + 1.2;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.8,
+                    alpha: 1,
+                    decay: Math.random() * 0.02 + 0.018,
+                    color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)],
+                    size: Math.random() * 2.5 + 1.5
+                });
+            }
+        }
+
+        // Click anywhere on open sky to launch a gentle firework
+        window.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, input, form, .timeline-card, .flip-card, .envelope-wrapper, .rose-sway')) return;
+            launchFirework(e.clientX, e.clientY);
+        });
+
+        let fireworkTimer = 0;
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Stars
+            for (const s of stars) {
+                s.alpha += s.speed * s.dir;
+                if (s.alpha >= 1 || s.alpha <= 0.15) s.dir *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 245, 238, ${s.alpha})`;
+                ctx.fill();
+            }
+
+            // Floating Hearts
+            for (const h of hearts) {
+                h.y -= h.speedY;
+                h.x += h.driftX;
+                if (h.y < -25) { h.y = height + 20; h.x = Math.random() * width; }
+                if (h.x < -20) h.x = width + 20;
+                if (h.x > width + 20) h.x = -20;
+                drawHeart(h.x, h.y, h.size, h.hue, h.alpha);
+            }
+
+            // Auto Fireworks
+            if (fireworksActive) {
+                fireworkTimer++;
+                if (fireworkTimer > 42) {
+                    launchFirework();
+                    fireworkTimer = 0;
+                }
+            }
+
+            // Firework & Burst Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.05;
+                p.alpha -= p.decay;
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.shadowColor = p.color;
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        /* =====================================================================
+         * 10. ENCHANTED ROSE GARDEN FOOTER GENERATOR
+         * ===================================================================== */
+        function buildRoseGarden() {
+            const bed = document.getElementById('roseGardenBed');
+            const fireflies = document.getElementById('gardenFireflies');
+            if (!bed || !fireflies) return;
+
+            const palettes = [
+                { outer: '#b91c48', mid: '#e11d48', inner: '#fda4af', center: '#fff1f2' }, // Deep Crimson
+                { outer: '#be4b78', mid: '#f2a6b8', inner: '#fbcfe8', center: '#fff5f7' }, // Rose Gold Pink
+                { outer: '#b47b33', mid: '#f5d79b', inner: '#fef3c7', center: '#fffbeb' }, // Champagne Gold
+                { outer: '#7e3a9c', mid: '#c084fc', inner: '#e9d5ff', center: '#faf5ff' }, // Soft Lavender
+                { outer: '#c9a690', mid: '#f5e1d3', inner: '#fff7ed', center: '#ffffff' }  // Blush Ivory
+            ];
+
+            const count = window.innerWidth < 640 ? 11 : 19;
+            for (let i = 0; i < count; i++) {
+                const c = palettes[i % palettes.length];
+                const stemHeight = 68 + Math.floor(Math.random() * 68);
+                const swayDur = (3.6 + Math.random() * 2.8).toFixed(2);
+                const swayDelay = (Math.random() * 2).toFixed(2);
+                const zIdx = Math.floor(Math.random() * 5) + 1;
+
+                const rose = document.createElement('div');
+                rose.className = 'rose-sway flex-shrink-0 -mx-2 sm:-mx-1.5';
+                rose.style.setProperty('--sway-dur', `${swayDur}s`);
+                rose.style.setProperty('--sway-delay', `-${swayDelay}s`);
+                rose.style.zIndex = zIdx;
+                rose.title = 'Click for sparkles ✨';
+
+                rose.innerHTML = `
+                    <svg width="74" height="${stemHeight + 60}" viewBox="0 0 74 ${stemHeight + 60}" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Stem -->
+                        <path d="M37 ${stemHeight + 60} Q35 ${stemHeight * 0.55 + 36} 37 36" stroke="#2d6a4f" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Left Leaf -->
+                        <path d="M36 ${stemHeight * 0.55 + 38} C16 ${stemHeight * 0.55 + 26}, 10 ${stemHeight * 0.55 + 10}, 20 ${stemHeight * 0.55 + 14} C28 ${stemHeight * 0.55 + 16}, 34 ${stemHeight * 0.55 + 28}, 36 ${stemHeight * 0.55 + 38}Z" fill="#40916c"/>
+                        <!-- Right Leaf -->
+                        <path d="M38 ${stemHeight * 0.38 + 42} C58 ${stemHeight * 0.38 + 30}, 64 ${stemHeight * 0.38 + 14}, 54 ${stemHeight * 0.38 + 18} C46 ${stemHeight * 0.38 + 20}, 40 ${stemHeight * 0.38 + 32}, 38 ${stemHeight * 0.38 + 42}Z" fill="#2d6a4f"/>
+                        <!-- Rose Bloom -->
+                        <g transform="translate(37, 30)">
+                            <circle cx="0" cy="0" r="21" fill="${c.outer}"/>
+                            <circle cx="-6" cy="-4" r="14" fill="${c.mid}"/>
+                            <circle cx="7" cy="-3" r="13" fill="${c.mid}"/>
+                            <circle cx="0" cy="6" r="13" fill="${c.mid}"/>
+                            <circle cx="-3" cy="-2" r="9" fill="${c.inner}"/>
+                            <circle cx="4" cy="1" r="8" fill="${c.inner}"/>
+                            <path d="M-4 -1 C-2 -6, 5 -5, 4 1 C3 5, -4 4, -2 -1" stroke="${c.center}" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                        </g>
+                    </svg>
+                `;
+
+                rose.addEventListener('click', (e) => {
+                    spawnMiniBurst(e.clientX, e.clientY, 14);
+                });
+
+                bed.appendChild(rose);
+            }
+
+            // Add gentle golden fireflies drifting over the rose garden
+            for (let i = 0; i < 14; i++) {
+                const ff = document.createElement('div');
+                ff.className = 'garden-firefly';
+                ff.style.left = `${Math.random() * 94 + 3}%`;
+                ff.style.bottom = `${Math.random() * 110 + 25}px`;
+                ff.style.setProperty('--ff-dur', `${(3.8 + Math.random() * 3.5).toFixed(2)}s`);
+                ff.style.setProperty('--ff-delay', `-${(Math.random() * 3).toFixed(2)}s`);
+                ff.style.setProperty('--ff-x', `${((Math.random() - 0.5) * 28).toFixed(0)}px`);
+                fireflies.appendChild(ff);
+            }
+        }
+
+        window.onload = function () {
+            animate();
+            runTypewriter();
+            buildRoseGarden();
+        };
+    </script>
+</body>
+</html>
